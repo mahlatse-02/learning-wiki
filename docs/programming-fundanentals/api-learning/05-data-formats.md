@@ -376,3 +376,14 @@ For example:
 - `req.params.id` retrieves a student's ID from the URL path.
 
 The two properties allow Express route handlers to access information from different parts of an HTTP request.
+
+### Why Validate Request Body Data?
+
+Input validation is important because it helps ensure that the data submitted by clients meets the requirements of the API before it is processed or stored.
+
+- **Data integrity:** Validation helps ensure that stored data is accurate, complete and consistent with the application's requirements.
+- **Error prevention:** Validation prevents invalid input from being processed as though it were valid.
+- **Reliable processing:** Validation allows the server to check whether submitted data meets the requirements for a particular operation.
+- **Error communication:** The API can return appropriate HTTP status codes and messages when submitted data is invalid.
+
+Validating incoming data helps maintain the reliability and consistency of an API.

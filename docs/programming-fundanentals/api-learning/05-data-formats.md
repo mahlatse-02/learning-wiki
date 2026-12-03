@@ -442,3 +442,22 @@ An API should return an appropriate HTTP status code depending on the type of er
 - `500 Internal Server Error`: An unexpected error occurs on the server.
 
 A `404 Not Found` response is more appropriate than a `500 Internal Server Error` when a requested resource does not exist because the server has processed the request but cannot find the specified resource.
+
+### Why Internal Error Details Should Not Be Exposed
+
+An API should avoid sending sensitive internal error details directly to clients.
+
+Examples of internal information include:
+- Database connection details.
+- Internal file paths.
+- Application code information.
+- Stack traces.
+
+Exposing this information creates security risks because attackers could use it to understand the internal structure of an application.
+
+Internal error details are useful to developers when debugging but are generally not necessary for clients.
+
+A better approach is to:
+1. Log detailed error information on the server using `console.error()`.
+2. Send the client a general and understandable error message.
+3. Avoid exposing sensitive technical information in API responses.

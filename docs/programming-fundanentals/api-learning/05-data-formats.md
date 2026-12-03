@@ -387,3 +387,58 @@ Input validation is important because it helps ensure that the data submitted by
 - **Error communication:** The API can return appropriate HTTP status codes and messages when submitted data is invalid.
 
 Validating incoming data helps maintain the reliability and consistency of an API.
+
+### Difference Between `next()` and `next(error)`
+
+Express uses `next()` to control the flow of request processing.
+
+**`next()`**
+- Passes control to the next regular middleware or matching route handler.
+- Allows the request-response cycle to continue.
+
+**`next(error)`**
+- Passes an error to Express.
+- Skips regular middleware and route handlers.
+- Transfers control to error-handling middleware, where the error can be handled.
+
+This allows Express applications to separate normal request processing from error handling.
+
+### Why Use `return` with `next(error)`?
+
+The `return` statement prevents the route handler from continuing to execute after passing an error to Express.
+
+For example:
+
+```javascript
+if (!students) {
+    return next(new Error("Students could not be retrieved"));
+}
+```
+
+### Why Error-Handling Middleware Is Registered Last
+
+Express processes middleware in the order in which it is registered.
+
+Error-handling middleware should generally be registered after regular middleware and route handlers.
+
+This ensures that:
+
+1. Regular middleware processes incoming requests.
+2. Route handlers execute the required application logic.
+3. If an error occurs, the route handler passes it to Express using `next(error)`.
+4. Express searches for the registered error-handling middleware.
+5. The error-handling middleware processes the error and sends an appropriate response to the client.
+
+Registering error-handling middleware last ensures that it can handle errors passed from the preceding middleware and route handlers.
+
+### Choosing the Appropriate Error Status Code
+
+An API should return an appropriate HTTP status code depending on the type of error.
+
+- `400 Bad Request`: The client sends invalid or incomplete data.
+- `401 Unauthorized`: Authentication is missing or invalid.
+- `403 Forbidden`: The authenticated user does not have permission to access a resource.
+- `404 Not Found`: The requested resource does not exist.
+- `500 Internal Server Error`: An unexpected error occurs on the server.
+
+A `404 Not Found` response is more appropriate than a `500 Internal Server Error` when a requested resource does not exist because the server has processed the request but cannot find the specified resource.

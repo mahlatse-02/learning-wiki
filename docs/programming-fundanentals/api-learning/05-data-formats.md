@@ -480,3 +480,15 @@ Common asynchronous operations include:
 - Reading files.
 - Communicating with external APIs.
 - Sending emails.
+
+### Why Callbacks Are Useful
+
+Callbacks are useful when working with asynchronous operations because they allow developers to specify what should happen after an operation completes.
+
+For example:
+- An API sends a request to retrieve student information from a database.
+- The application continues handling other operations while waiting.
+- Once the database returns the results, the callback function executes.
+- The callback processes the returned information.
+
+Callbacks help manage the execution of code that depends on the completion of another operation.
